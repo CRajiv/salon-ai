@@ -387,4 +387,37 @@ This project is built using open-source technologies, including:
 
 ---
 
+
+## Application Screenshots
+
+### Angular User Interface
+
+The Salon AI application provides a conversational
+interface for salon customers.
+
+![Salon AI Home](docs/screenshots/home.png)
+
+### AI Agent Conversation
+
+Natural language interaction powered by LangGraph
+and Ollama local LLM.
+
+![AI Agent Chat](docs/screenshots/agent-chat.png)
+
+### Appointment Availability
+
+Real-time appointment availability retrieved through
+AI agent tool calling.
+
+![Availability](docs/screenshots/availability.png)
+
+### Human-in-the-Loop Confirmation
+
+The agent requests explicit customer approval before
+completing an appointment booking.
+
+![Booking Confirmation](docs/screenshots/booking.png)
+
+---
+
 **Salon AI — Combining traditional software engineering with agentic artificial intelligence.**
