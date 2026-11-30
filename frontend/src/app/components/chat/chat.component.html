@@ -1,0 +1,103 @@
+
+<div class="chat-container">
+
+  <header class="chat-header">
+    <div class="logo">✂</div>
+
+    <div>
+      <h1>SalonAI</h1>
+      <p>Your AI-powered salon receptionist</p>
+    </div>
+  </header>
+
+  
+<main class="chat-messages">
+
+  <!-- Conversation history -->
+  <div
+    *ngFor="let msg of messages"
+    class="message"
+    [class.user]="msg.role === 'user'"
+    [class.assistant]="msg.role === 'assistant'"
+  >
+    <div class="bubble">
+      {{ msg.text }}
+    </div>
+  </div>
+
+  <!-- One loading indicator, outside the loop -->
+  <div
+    *ngIf="isLoading"
+    class="message assistant loading-message"
+    role="status"
+    aria-label="SalonAI is thinking"
+  >
+    <div class="bubble typing-indicator">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-label">SalonAI is thinking</span>
+    </div>
+  </div>
+
+</main>
+
+
+
+
+<div
+  class="booking-confirmation"
+  *ngIf="bookingProposal"
+>
+  <h3>Review your appointment</h3>
+
+  
+<p>
+  <strong>Stylist:</strong>
+  {{ bookingProposal.stylist_name }}
+</p>
+
+<p>
+  <strong>Service:</strong>
+  {{ bookingProposal.service_name }}
+</p>
+
+
+  <p>
+    <strong>Date &amp; Time:</strong>
+    {{ bookingProposal.start_local | date:'medium' }}
+  </p>
+
+  <p>No booking has been made yet.</p>
+
+  <button
+    type="button"
+    (click)="confirmBooking()"
+    [disabled]="isConfirming || isLoading"
+  >
+    {{ isConfirming ? 'Confirming...' : 'Confirm Booking' }}
+  </button>
+</div>
+
+
+
+  <form class="chat-input" (ngSubmit)="sendMessage()">
+    <input
+      type="text"
+      name="message"
+      [(ngModel)]="message"
+      placeholder="Ask about services or book an appointment..."
+      autocomplete="off"
+    />
+
+    
+<button
+  type="submit"
+  [disabled]="!message.trim() || isLoading"
+>
+  Send
+</button>
+
+  </form>
+
+</div>
